@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XT — Chatter Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#060606;color:#b8b8b8;font-family:'DM Sans',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:.5}
+nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 3rem;background:rgba(6,6,6,.95);backdrop-filter:blur(12px)}
+.nav-xt{font-family:'Playfair Display',serif;font-size:1.75rem;background:linear-gradient(135deg,#fff 0%,#aaa 60%,#fff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-tag{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.22)}
+.hero{min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.hero-eyebrow{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1.2rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:400;background:linear-gradient(160deg,#fff 0%,#d0d0d0 35%,#7a7a7a 65%,#d0d0d0 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:1rem}
+.hero-sub{font-size:.85rem;color:#555;letter-spacing:.05em}
+.hero-sub strong{color:#999}
+.form-wrap{max-width:760px;margin:0 auto;padding:5rem 2rem 8rem}
+.q-block{margin-bottom:3rem;opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.q-block.in{opacity:1;transform:translateY(0)}
+.q-num{font-size:.58rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:.6rem;display:flex;align-items:center;gap:.6rem}
+.q-num::before{content:'';display:block;width:20px;height:1px;background:rgba(255,255,255,.15)}
+.q-text{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.5vw,1.4rem);font-weight:400;color:#e2e2e2;line-height:1.5;margin-bottom:1.2rem}
+textarea{width:100%;background:#0d0d0d;border:1px solid rgba(255,255,255,.08);border-left:2px solid rgba(255,255,255,.15);color:#c8c8c8;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;line-height:1.8;padding:1.2rem 1.5rem;resize:vertical;min-height:100px;outline:none;transition:border-color .3s}
+textarea:focus{border-color:rgba(255,255,255,.25);border-left-color:rgba(255,255,255,.4)}
+textarea::placeholder{color:rgba(255,255,255,.15)}
+.divider{width:100%;height:1px;background:rgba(255,255,255,.06);margin:2rem 0}
+.submit-section{text-align:center;margin-top:4rem}
+.submit-note{font-size:.78rem;color:#444;margin-bottom:2rem;line-height:1.8}
+.submit-note strong{color:#777}
+.submit-btn{display:inline-flex;align-items:center;gap:.9rem;padding:1.15rem 3.5rem;border:1px solid rgba(255,255,255,.2);background:transparent;color:#f0f0f0;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:500;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;transition:all .35s}
+.submit-btn:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.4);letter-spacing:.33em}
+.tg-wrap{margin-top:2.5rem;background:#0d0d0d;border:1px solid rgba(255,255,255,.07);border-left:2px solid rgba(255,255,255,.18);padding:2rem 2.5rem}
+.tg-wrap.hidden{display:none}
+.tg-title{font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1rem}
+.tg-instruction{font-size:.84rem;line-height:1.85;color:#555;margin-bottom:1.5rem}
+.tg-instruction strong{color:#999}
+.tg-btn{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 2.5rem;border:1px solid rgba(255,255,255,.14);background:transparent;color:#e2e2e2;font-family:'DM Sans',sans-serif;font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .35s}
+.tg-btn:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}
+.progress-bar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);z-index:10000;transition:width .1s linear}
+@media(max-width:600px){nav{padding:1rem 1.5rem}.form-wrap{padding:3rem 1.5rem 6rem}}
+</style>
+</head>
+<body>
+<div id="prog" class="progress-bar"></div>
+<nav>
+  <div class="nav-xt">XT</div>
+  <div class="nav-tag">Knowledge Assessment</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Final Step · All 5 Modules</div>
+  <div class="hero-title">Assessment</div>
+  <div class="hero-sub">Answer all 10 questions. Be specific. <strong>No right or wrong format</strong> — we want to see how you think.</div>
+</div>
+
+<div class="form-wrap">
+
+  <div class="q-block">
+    <div class="q-num">Question 01</div>
+    <div class="q-text">Walk me through the Infloww dashboard. What are the key icons or indicators you check first when you open a subscriber's profile, and what does each one tell you?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 02</div>
+    <div class="q-text">A new subscriber just joined. What is your first message to them, and why do you structure it that way?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 03</div>
+    <div class="q-text">Explain the 2-statement + 1-question formula. Why is it important, and give an example of how you would apply it in a real conversation.</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 04</div>
+    <div class="q-text">You open your queue and have 40 unread messages across 3 different model accounts. How do you approach this, and what is your process from start to finish?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 05</div>
+    <div class="q-text">A subscriber is assigned to two of your model accounts. How do you handle this, and why does it matter?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 06</div>
+    <div class="q-text">Before sending a PPV, what do you do first and why? What does proper confirmation look like in an actual conversation?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 07</div>
+    <div class="q-text">You sent a PPV 30 minutes ago and the subscriber hasn't opened it. What is your follow-up approach, and what do you avoid saying?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 08</div>
+    <div class="q-text">A subscriber says "just send me free content" or asks for a discount. How do you respond while keeping the power dynamic intact?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 09</div>
+    <div class="q-text">Explain what story building means in the context of chatting. How do you use it to make a subscriber want to open a PPV without directly asking them to buy it?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="divider"></div>
+
+  <div class="q-block">
+    <div class="q-num">Question 10</div>
+    <div class="q-text">Why is the Notes panel in Infloww critical when working on a shared account with other chatters? What happens if you ignore it?</div>
+    <textarea placeholder="Type your answer here..."></textarea>
+  </div>
+
+  <div class="submit-section">
+    <div class="submit-note">Once you submit, <strong>screenshot this page</strong> showing all your answers and send it to <strong>@xeruuuuu</strong> on Telegram.</div>
+    <button class="submit-btn" onclick="handleSubmit()">
+      Submit Answers
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+
+    <div class="tg-wrap hidden" id="tgBox">
+      <div class="tg-title">Next Step</div>
+      <div class="tg-instruction">
+        Take a <strong>screenshot of this full page</strong> showing all your answers, then send it to <strong>@xeruuuuu</strong> on Telegram. We will review your answers and get back to you.
+      </div>
+      <a href="https://t.me/xeruuuuu" target="_blank" class="tg-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.5l-2.965-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.651.086z"/></svg>
+        Message @xeruuuuu on Telegram
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const pct=(d.scrollTop/(d.scrollHeight-d.clientHeight))*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+const ro=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')})},{threshold:0.1});
+document.querySelectorAll('.q-block').forEach((el,i)=>{
+  el.style.transitionDelay=(i*0.06)+'s';
+  ro.observe(el);
+});
+function handleSubmit(){
+  const answers=document.querySelectorAll('textarea');
+  let empty=0;
+  answers.forEach(a=>{if(!a.value.trim())empty++});
+  if(empty>0){
+    alert('Please answer all '+empty+' remaining question'+(empty>1?'s':'')+' before submitting.');
+    return;
+  }
+  document.querySelector('.submit-btn').textContent='✓ Submitted';
+  document.querySelector('.submit-btn').style.borderColor='rgba(255,255,255,.4)';
+  document.querySelector('.submit-btn').disabled=true;
+  document.getElementById('tgBox').classList.remove('hidden');
+  document.getElementById('tgBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body>
+</html>
